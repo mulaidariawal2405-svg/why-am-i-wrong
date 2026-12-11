@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Am I Wrong? A Misconception Detective for Math Learners</title>
+<meta name="description" content="Paste a math problem and a wrong answer. The app names the misconception behind the mistake, explains it, proves it wrong with a counterexample, and gives one fix-it problem.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div>
+      <h1>Why Am I Wrong?</h1>
+      <p class="tagline">A misconception detective for math learners. Wrong answers are clues, not failures.</p>
+    </div>
+    <nav class="site-nav">
+      <a href="#diagnose">Diagnose</a>
+      <a href="#patterns">The 10 Patterns</a>
+      <a href="#map">My Map</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h2>Getting "wrong" is not the end of the story. It is the start of the diagnosis.</h2>
+    <p>Grades keep rising while college readiness falls. Students can memorize a procedure, get the right answer, and still not understand the idea. When they do get it wrong, all they hear is "wrong". Nobody tells them <em>which</em> way of thinking broke. This app does that. It names the misconception, shows why it fails with a check you can do yourself, and gives one problem that targets the same mistake.</p>
+    <p class="hero-cta">Try a sample, or type your own work below.</p>
+    <div class="sample-row" id="sampleRow">
+      <button class="sample-btn" data-problem="1/2 + 1/4" data-answer="2/6">1/2 + 1/4 = 2/6</button>
+      <button class="sample-btn" data-problem="3(x + 2)" data-answer="3x + 2">3(x + 2) = 3x + 2</button>
+      <button class="sample-btn" data-problem="1/2 ÷ 1/4" data-answer="1/8">1/2 ÷ 1/4 = 1/8</button>
+    </div>
+    <p class="sample-note">Each sample is a real mistake students make. Click one to see its diagnosis.</p>
+  </section>
+
+  <section id="diagnose" class="card">
+    <h2>Diagnose my work</h2>
+    <p class="section-intro">Type the problem, type the answer you got, and optionally tell the app how you got there. The engine is rule-based and deterministic: it checks your answer against the correct answer and against the known wrong answer each misconception produces. If your answer matches no known pattern, it says so honestly.</p>
+    <form id="diagnoseForm">
+      <label for="problemInput">Problem</label>
+      <input id="problemInput" type="text" placeholder="Example: 1/2 + 1/4, or 3(x + 2), or x + 5 = 12" autocomplete="off">
+      <p class="field-help">Fractions, decimals, whole numbers, simple equations, powers, and "which is bigger" comparisons all work. Examples: 2/3 ÷ 1/6, 5 × 1/3, (2+3)/(2+5), x/2 = 6, 2^3, 6 ÷ 0.5.</p>
+      <label for="answerInput">Your answer</label>
+      <input id="answerInput" type="text" placeholder="Example: 2/6, or 3x + 2, or 7" autocomplete="off">
+      <label for="stepsSelect">How did you get it? (optional)</label>
+      <select id="stepsSelect">
+        <option value="">I am not sure / I just guessed</option>
+      </select>
+      <p class="field-help">If the problem is a word problem or an unusual shape, this tells the engine which move you made.</p>
+      <label for="stepsText">Your steps, in your own words (optional)</label>
+      <textarea id="stepsText" rows="2" placeholder="Example: I added the tops and the bottoms."></textarea>
+      <button class="btn-primary" type="submit">Diagnose it</button>
+    </form>
+    <div id="resultCard" class="result" hidden></div>
+  </section>
+
+  <section id="patterns">
+    <h2>The 10 patterns</h2>
+    <p class="section-intro">Ten named misconceptions, five about fractions and five about basic algebra. Each one has a name, a one-line description of the faulty thinking, and a sample problem you can try.</p>
+    <div id="patternsGrid" class="patterns-grid"></div>
+  </section>
+
+  <section id="map" class="card">
+    <h2>My map</h2>
+    <p class="section-intro">Every diagnosis is saved on this device only, in localStorage. Nothing leaves your browser. The map shows which misconceptions keep coming back, so the next study session can aim at the root cause instead of repeating every topic.</p>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-num" id="statsTotal">0</span><span class="stat-label">Diagnoses</span></div>
+      <div class="stat"><span class="stat-num" id="statsCleared">0</span><span class="stat-label">Fix-it problems solved</span></div>
+      <div class="stat"><span class="stat-num stat-text" id="statsTop">None yet</span><span class="stat-label">Most frequent</span></div>
+    </div>
+    <div id="barsContainer" class="bars"></div>
+    <h3>Recent history</h3>
+    <ul id="historyList" class="history"></ul>
+    <button id="clearHistoryBtn" class="btn-secondary" type="button">Clear my history</button>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Why Am I Wrong? was built for ConstructEd 2026, track App/Software Development, theme Understand and Diagnose. Static site, HTML, CSS, and JavaScript only. No server, no API key, no account. An AI coding agent helped with scaffolding and testing, as disclosed under the hackathon rules.</p>
+    <p><a href="https://github.com/mulaidariawal2405-svg/why-am-i-wrong">Source code on GitHub</a></p>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
