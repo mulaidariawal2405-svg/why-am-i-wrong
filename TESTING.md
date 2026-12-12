@@ -1,6 +1,6 @@
 # Testing
 
-Last run: 12 Dec 2026. All green.
+Last run: 12 Dec 2026. All green. Smoke test re-run independently the same evening: 15/15 pass, zero console errors, zero failed requests.
 
 ## Node engine harness: 79/79 assertions pass
 
@@ -34,7 +34,8 @@ answered "4/3".
 
 ## Headless browser smoke test: 15/15 checks pass
 
-Script: `/tmp/waiw-smoke.py` (Playwright, Chromium, local HTTP server).
+Script: `test/smoke.cjs` (Node, Playwright, Chromium, local HTTP server).
+Run it with `NODE_PATH=<path-to-playwright-parent>/node_modules node test/smoke.cjs`.
 It drives the real page end to end:
 
 - Page title, 10 pattern cards, and 11 options in the steps select.
